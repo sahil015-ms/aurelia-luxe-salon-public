@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelia Luxe Salon & Spa</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#d4af37">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="coolbot-build" content="b-b001693196">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-announcement">
+      <p>✨ Welcome to Aurelia Luxe Salon | Call / WhatsApp: +91 98765 43210</p>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">AURELIA <span>LUXE</span></a>
+            <nav class="desktop-nav">
+                <a href="#services">Services</a>
+                <a href="#calculator-section">WhatsApp Booking</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#location">Location</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#calculator-section" class="btn-primary">Book Now</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="burger-drawer" id="burgerDrawer">
+        <div class="drawer-header">
+            <span class="logo">AURELIA <span>LUXE</span></span>
+            <button class="drawer-close" id="drawerClose">&times;</button>
+        </div>
+        <div class="drawer-links">
+            <a href="#services" class="drawer-link">Services & Rate List</a>
+            <a href="#calculator-section" class="drawer-link">WhatsApp Booking Widget</a>
+            <a href="#gallery" class="drawer-link">Gallery & Lookbook</a>
+            <a href="#location" class="drawer-link">Location & Map</a>
+            <div class="drawer-footer-contact">
+                <p>📍 Park Street, Kolkata</p>
+                <p>📞 +91 98765 43210</p>
+            </div>
+        </div>
+    </div>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Luxury Hair, Skin & Grooming Studio</span>
+            <h1>Redefining Elegance & Beauty</h1>
+            <p>Experience premium styling, rejuvenating facials, and expert grooming tailored just for you.</p>
+            <div class="hero-buttons">
+                <a href="#calculator-section" class="btn-primary">Calculate & Book on WhatsApp</a>
+                <a href="#services" class="btn-outline">View Rate List</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature 2: Service Category Filter Tabs (`feature-filter`) -->
+    <section class="services-section" id="services" data-feature="feature-filter">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services & Rate List</h2>
+                <p>Select a category below to explore our exclusive professional treatments</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-category="all">✨ All Services</button>
+                <button class="filter-btn" data-category="hair">💇‍♀️ Hair Care</button>
+                <button class="filter-btn" data-category="skin">💆‍♀️ Skin & Facial</button>
+                <button class="filter-btn" data-category="grooming">🤵 Grooming & Spa</button>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="services-grid" id="servicesGrid">
+                <!-- Items populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature 1: Auto Total WhatsApp Booking Widget (`feature-calculator`) -->
+    <section class="calculator-section" id="calculator-section" data-feature="feature-calculator">
+        <div class="container">
+            <div class="section-title">
+                <h2>Auto-Total WhatsApp Booking Widget</h2>
+                <p>Pick your desired services, see the live total instantly, and book directly via WhatsApp in 1-click!</p>
+            </div>
+
+            <div class="calculator-wrapper">
+                <div class="service-selection-box">
+                    <h3>Select Services</h3>
+                    <div class="selectable-list" id="selectableList">
+                        <!-- Checkboxes populated via JS -->
+                    </div>
+                </div>
+
+                <div class="booking-summary-box">
+                    <h3>Booking Summary</h3>
+                    <div class="summary-items" id="summaryItems">
+                        <p class="no-selection">No services selected yet.</p>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total Estimate:</span>
+                        <span id="totalAmount">₹0</span>
+                    </div>
+                    <div class="client-details-form">
+                        <input type="text" id="clientName" placeholder="Your Full Name" required>
+                        <input type="date" id="clientDate" required>
+                        <select id="clientTime">
+                            <option value="">Select Preferred Time</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="06:00 PM">06:00 PM</option>
+                        </select>
+                    </div>
+                    <button class="btn-whatsapp" id="whatsappBookingBtn" disabled>
+                        💬 Book via WhatsApp (<span id="btnTotal">₹0</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portfolio & Lookbook</h2>
+                <p>A glimpse into our luxurious transformations</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80" alt="Salon Interior" loading="lazy">
+                    <div class="gallery-overlay"><span>Luxury Styling Station</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Hair Styling" loading="lazy">
+                    <div class="gallery-overlay"><span>Platinum Balayage</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="Bridal Makeup" loading="lazy">
+                    <div class="gallery-overlay"><span>Bridal & Party Glow</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Spa Facial" loading="lazy">
+                    <div class="gallery-overlay"><span>24K Gold Facial</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section" id="location">
+        <div class="container">
+            <div class="section-title">
+                <h2>Visit Our Salon</h2>
+                <p>Drop by for a luxurious pampering session</p>
+            </div>
+            <div class="location-grid">
+                <div class="location-info">
+                    <h3>Aurelia Luxe Salon & Spa</h3>
+                    <p><strong>Address:</strong> 42 Park Street, Near Oxford Bookstore, Kolkata, West Bengal 700016</p>
+                    <p><strong>Timing:</strong> Monday – Sunday: 10:00 AM – 8:00 PM</p>
+                    <p><strong>Phone:</strong> +91 98765 43210</p>
+                    <p><strong>Email:</strong> care@aurelluxesalon.com</p>
+                    <a href="https://maps.google.com/?q=Park+Street+Kolkata" target="_blank" class="btn-primary" style="margin-top: 1rem; display: inline-block;">Open in Google Maps 🗺️</a>
+                </div>
+                <div class="location-map">
+                    <iframe title="Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.1843212876!2d88.3512!3d22.5532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDMzJzExLjUiTiA4OMKwMjEnMDQuMyJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Aurelia Luxe Salon & Spa. All rights reserved.</p>
+            <p style="font-size: 0.85rem; color: #a1a1aa; margin-top: 0.5rem;">Crafted with elegance for discerning clients.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp CTA -->
+    <a href="https://wa.me/919876543210?text=Hi%20Aurelia%20Luxe%20Salon,%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        💬
+    </a>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+    </script>
+</body>
+</html>

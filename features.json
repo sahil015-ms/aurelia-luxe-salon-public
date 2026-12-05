@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "id": "calculator",
+      "name": "Auto Total WhatsApp Booking Widget",
+      "marker": "feature-calculator",
+      "description": "Select multiple salon services to auto-calculate the total and send a pre-filled booking message directly to WhatsApp."
+    },
+    {
+      "id": "filter",
+      "name": "Service Category Filter Tabs",
+      "marker": "feature-filter",
+      "description": "Instantly filter rate list services between Hair, Skin/Facial, and Grooming categories."
+    }
+  ]
+}
